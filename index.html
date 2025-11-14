@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>VALEUR MANAGEMENT CONSULTING S.R.L.</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VALEUR MANAGEMENT CONSULTING S.R.L. – consultanță de management, științifică și tehnică pentru companii care vor claritate în decizii și transformare sustenabilă.">
+    <style>
+        * {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+        }
+        html, body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+            background-color: #f3e6d8;
+            color: #3b2c25;
+            scroll-behavior: smooth;
+        }
+        body {
+            line-height: 1.5;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(242, 229, 215, 0.96);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid rgba(80, 54, 38, 0.1);
+        }
+        .nav-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 20px;
+            letter-spacing: 0.2em;
+            font-weight: 600;
+        }
+        .logo span {
+            font-weight: 400;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-size: 14px;
+        }
+        .nav-links a {
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 1px;
+            background-color: #3b2c25;
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-cta {
+            font-size: 12px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            border: 1px solid #3b2c25;
+            background-color: #3b2c25;
+            color: #f7efe6;
+            cursor: pointer;
+        }
+        .nav-cta:hover {
+            background-color: #f7efe6;
+            color: #3b2c25;
+        }
+        main {
+            margin-top: 76px;
+        }
+        .hero {
+            min-height: 90vh;
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 40px 20px 80px 20px;
+            gap: 32px;
+        }
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        .hero-kicker {
+            font-size: 13px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .hero-title {
+            font-size: clamp(36px, 5vw, 52px);
+            line-height: 1.02;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+        }
+        .hero-title span {
+            display: block;
+        }
+        .hero-subtitle {
+            margin-top: 28px;
+            max-width: 420px;
+            font-size: 15px;
+        }
+        .hero-statement {
+            margin-top: 20px;
+            font-size: 13px;
+            opacity: 0.8;
+            max-width: 360px;
+        }
+        .hero-actions {
+            margin-top: 32px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .primary-btn {
+            padding: 12px 26px;
+            border-radius: 999px;
+            border: none;
+            background-color: #3b2c25;
+            color: #f7efe6;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .primary-btn:hover {
+            background-color: #221815;
+        }
+        .ghost-btn {
+            padding: 12px 22px;
+            border-radius: 999px;
+            border: 1px solid #3b2c25;
+            background-color: transparent;
+            color: #3b2c25;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .ghost-btn:hover {
+            background-color: #3b2c25;
+            color: #f7efe6;
+        }
+        .hero-left-footer {
+            margin-top: 40px;
+            font-size: 12px;
+            max-width: 360px;
+        }
+        .hero-right {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: #2c2019;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .hero-image-wrap {
+            position: relative;
+            height: 60%;
+            min-height: 260px;
+        }
+        .hero-image-main {
+            position: absolute;
+            inset: 0;
+            background-image: url("main1.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+        .hero-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.5), transparent 40%);
+        }
+        .hero-image-text {
+            position: absolute;
+            left: 26px;
+            bottom: 24px;
+            max-width: 260px;
+            font-size: 12px;
+            color: #f7efe6;
+        }
+        .hero-image-text strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+        .hero-details {
+            padding: 22px 24px 28px 24px;
+            background-color: #3c281e;
+            color: #f7efe6;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .hero-stat-label {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-bottom: 6px;
+        }
+        .hero-stat-number {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        .hero-stat-caption {
+            font-size: 11px;
+            margin-top: 2px;
+        }
+        section {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 70px 20px;
+        }
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 36px;
+            gap: 16px;
+        }
+        .section-kicker {
+            font-size: 12px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+        }
+        .section-title {
+            font-size: 26px;
+            letter-spacing: 0.04em;
+        }
+        .section-intro {
+            font-size: 14px;
+            max-width: 420px;
+            opacity: 0.85;
+        }
+        .about-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 40px;
+        }
+        .about-text p {
+            font-size: 15px;
+            margin-bottom: 14px;
+        }
+        .about-highlight {
+            margin-top: 16px;
+            font-size: 13px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+        .about-gallery {
+            display: grid;
+            grid-template-rows: 1fr 0.9fr;
+            gap: 16px;
+        }
+        .about-image-large {
+            border-radius: 18px;
+            overflow: hidden;
+        }
+        .about-image-row {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 12px;
+        }
+        .about-image-small {
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 26px;
+        }
+        .service-card {
+            background-color: #f7efe6;
+            border-radius: 18px;
+            padding: 22px 20px 28px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid rgba(56, 40, 29, 0.08);
+        }
+        .service-tag {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .service-title {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+        .service-text {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .service-footer {
+            margin-top: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .service-footer span {
+            opacity: 0.7;
+        }
+        .service-footer a {
+            font-size: 12px;
+            text-decoration: underline;
+        }
+        .advantages-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 32px;
+        }
+        .advantages-list {
+            display: grid;
+            gap: 20px;
+        }
+        .adv-item-title {
+            font-size: 17px;
+            margin-bottom: 4px;
+        }
+        .adv-item-text {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .adv-panel {
+            border-radius: 18px;
+            padding: 24px 22px 26px 22px;
+            background-color: #3b2c25;
+            color: #f7efe6;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .adv-panel p {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .adv-panel strong {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .process-step {
+            background-color: #f7efe6;
+            border-radius: 18px;
+            padding: 20px 18px 24px 18px;
+            position: relative;
+            border: 1px solid rgba(56, 40, 29, 0.08);
+        }
+        .process-number {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .process-label {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+        .process-text {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .process-arrow {
+            position: absolute;
+            right: -18px;
+            top: 40%;
+            width: 26px;
+            height: 2px;
+            background-color: rgba(56, 40, 29, 0.4);
+        }
+        .process-arrow::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: -4px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: transparent transparent transparent rgba(56, 40, 29, 0.4);
+        }
+        .process-step:last-child .process-arrow {
+            display: none;
+        }
+        .cta-section-inner {
+            background-color: #3c281e;
+            border-radius: 22px;
+            padding: 40px 32px;
+            color: #f7efe6;
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+            gap: 32px;
+            align-items: center;
+        }
+        .cta-main {
+            max-width: 520px;
+        }
+        .cta-kicker {
+            font-size: 12px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .cta-title {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        .cta-text {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 18px;
+        }
+        .cta-note {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        .cta-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .cta-actions p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        .cta-actions button {
+            align-self: flex-start;
+        }
+        .cta-image {
+            border-radius: 18px;
+            overflow: hidden;
+        }
+        .contact-section {
+            border-top: 1px solid rgba(56, 40, 29, 0.15);
+        }
+        .contact-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 32px;
+        }
+        .contact-details {
+            font-size: 14px;
+        }
+        .contact-details p {
+            margin-bottom: 10px;
+        }
+        .contact-details span {
+            display: block;
+        }
+        .contact-highlight {
+            margin-top: 20px;
+            font-size: 12px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+        .contact-card {
+            background-color: #f7efe6;
+            border-radius: 18px;
+            padding: 22px 20px 26px 20px;
+        }
+        .contact-card p {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .contact-card strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+        .footer {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 24px 20px 34px 20px;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            border-top: 1px solid rgba(56, 40, 29, 0.15);
+        }
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(20, 12, 8, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 80;
+        }
+        .modal {
+            background-color: #f7efe6;
+            border-radius: 20px;
+            max-width: 480px;
+            width: 92%;
+            padding: 24px 22px 26px 22px;
+            position: relative;
+        }
+        .modal-header {
+            margin-bottom: 16px;
+        }
+        .modal-title {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+        .modal-subtitle {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        .modal-close {
+            position: absolute;
+            right: 16px;
+            top: 14px;
+            border: none;
+            background: transparent;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        .modal-form {
+            display: grid;
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .field-label {
+            font-size: 13px;
+        }
+        .field-input, .field-textarea, .field-select {
+            border-radius: 999px;
+            border: 1px solid rgba(56, 40, 29, 0.25);
+            padding: 9px 14px;
+            font-size: 14px;
+            background-color: #fdf7ee;
+        }
+        .field-textarea {
+            border-radius: 16px;
+            min-height: 86px;
+            resize: vertical;
+        }
+        .field-select {
+            appearance: none;
+            background-image: linear-gradient(45deg, transparent 50%, #3b2c25 50%), linear-gradient(135deg, #3b2c25 50%, transparent 50%);
+            background-position: calc(100% - 16px) calc(50% - 3px), calc(100% - 11px) calc(50% - 3px);
+            background-size: 6px 6px, 6px 6px;
+            background-repeat: no-repeat;
+        }
+        .field-hint {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+        .modal-footer {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .modal-footer p {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+        .secondary-btn {
+            padding: 10px 20px;
+            border-radius: 999px;
+            border: 1px solid #3b2c25;
+            background-color: #3b2c25;
+            color: #f7efe6;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            cursor: pointer;
+        }
+        .secondary-btn:hover {
+            background-color: #221815;
+        }
+        .modal-small {
+            max-width: 360px;
+            text-align: center;
+        }
+        .modal-small p {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .modal-small h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(247, 239, 230, 0.4);
+            font-size: 11px;
+            opacity: 0.9;
+        }
+        @media (max-width: 960px) {
+            .hero {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .hero-right {
+                min-height: 360px;
+            }
+            .about-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .services-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .advantages-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .process-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .cta-section-inner {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .contact-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+        @media (max-width: 640px) {
+            header {
+                padding-top: 4px;
+                padding-bottom: 4px;
+            }
+            .hero {
+                padding-top: 26px;
+                padding-bottom: 50px;
+            }
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .footer {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                VALEUR
+                <span>CONSULTING</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#acasa">Acasă</a>
+                <a href="#despre">Stilul nostru</a>
+                <a href="#servicii">Servicii</a>
+                <a href="#proces">Proces</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="nav-cta" id="open-contact-nav">
+                Trimite un briefing
+            </button>
+        </div>
+    </header>
+    <main>
+        <section class="hero" id="acasa">
+            <div class="hero-left">
+                <div class="hero-kicker">
+                    Consultanță de management orientată pe decizii
+                </div>
+                <h1 class="hero-title">
+                    <span>DESENĂM</span>
+                    <span>CLARITATEA</span>
+                    <span>DECIZIILOR TALE</span>
+                </h1>
+                <p class="hero-subtitle">
+                    La VALEUR MANAGEMENT CONSULTING S.R.L. transformăm informația fragmentată în strategii aplicate,
+                    astfel încât fiecare proiect să devină o investiție calculată, nu o întâmplare fericită.
+                </p>
+                <p class="hero-statement">
+                    Lucrăm cu echipe de management care vor să înțeleagă cauzele profunde ale rezultatelor lor,
+                    nu doar cifrele de la finalul trimestrului.
+                </p>
+                <div class="hero-actions">
+                    <button class="primary-btn" id="open-contact-hero">
+                        Începe un proiect pilot
+                    </button>
+                    <button class="ghost-btn" onclick="document.getElementById('despre').scrollIntoView({behavior:'smooth'})">
+                        Vezi cum lucrăm
+                    </button>
+                </div>
+                <p class="hero-left-footer">
+                    De la Valea Popii la parteneri internaționali, păstrăm același principiu: recomandăm doar ceea ce am putea susține
+                    în fața unui board exigent și bine pregătit.
+                </p>
+            </div>
+            <div class="hero-right">
+                <div class="hero-image-wrap">
+                    <div class="hero-image-main"></div>
+                    <div class="hero-image-overlay"></div>
+                    <div class="hero-image-text">
+                        <strong>Sala de decizie, nu doar sala de ședințe.</strong>
+                        Fiecare atelier este gândit ca un spațiu în care datele vorbesc clar, oamenii se ascultă
+                        și scenariile sunt testate înainte de a consuma bugete reale.
+                    </div>
+                </div>
+                <div class="hero-details">
+                    <div>
+                        <div class="hero-stat-label">
+                            ani în proiecte de transformare
+                        </div>
+                        <div class="hero-stat-number">
+                            3+
+                        </div>
+                        <div class="hero-stat-caption">
+                            Experiență cumulată în consultanță strategică, procese și analize de risc.
+                        </div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-label">
+                            proiecte finalizate în UE
+                        </div>
+                        <div class="hero-stat-number">
+                            47
+                        </div>
+                        <div class="hero-stat-caption">
+                            De la IMM-uri dinamice la grupuri cu prezență în mai multe țări.
+                        </div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-label">
+                            indicatori urmăriți constant
+                        </div>
+                        <div class="hero-stat-number">
+                            120
+                        </div>
+                        <div class="hero-stat-caption">
+                            Dashboard-uri custom, relevante pentru realitatea companiei tale.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="despre">
+            <div class="section-header">
+                <div>
+                    <div class="section-kicker">
+                        Din Valea Popii spre decizii globale
+                    </div>
+                    <h2 class="section-title">
+                        Unde alții văd rapoarte, noi vedem direcții de acțiune
+                    </h2>
+                </div>
+                <p class="section-intro">
+                    VALEUR MANAGEMENT CONSULTING S.R.L. este un studio de consultanță
+                    care îmbină gândirea analitică cu rigoarea științifică și cu înțelegerea reală a contextului local.
+                </p>
+            </div>
+            <div class="about-layout">
+                <div class="about-text">
+                    <p>
+                        Pornim din VALEA ZIDULUI NR 14, VALEA POPII, într-o zonă în care proximitatea de afaceri locale
+                        se întâlnește cu mobilitatea digitală europeană. De aici, construim proiecte de consultanță
+                        care conectează realismul de teren cu bunele practici internaționale.
+                    </p>
+                    <p>
+                        Echipa noastră reunește specialiști în management, analiză de date, economie comportamentală
+                        și procese operaționale. Nu livrăm rapoarte standardizate, ci cadre de decizie adaptate
+                        culturii, dimensiunii și ambițiilor fiecărei organizații.
+                    </p>
+                    <p>
+                        Credem că un plan strategic bun nu începe cu prezentări, ci cu întrebări incomode
+                        și cu cartografierea atentă a riscurilor ascunse. Apoi, traducem concluziile în
+                        scenarii concrete, cu responsabilități, termene și indicatori clari.
+                    </p>
+                    <p>
+                        Ne implicăm alături de clienți de la primele discuții până la primele rezultate măsurabile,
+                        urmărind atât indicatorii financiari, cât și impactul asupra oamenilor și culturii organizaționale.
+                        Pentru noi, succesul înseamnă să putem ieși din proiect, iar echipa ta să poată continua singură,
+                        pe baza unei logici bine înțelese.
+                    </p>
+                    <p>
+                        Fie că este vorba despre o divizie care își caută direcția sau despre o companie care
+                        vrea să își regândească modelul de business, tratăm fiecare proiect ca pe un laborator
+                        controlat, în care experimentăm responsabil și măsurăm riguros.
+                    </p>
+                    <div class="about-highlight">
+                        Dincolo de consultanță, suntem partenerii dialogului onest despre ce funcționează cu adevărat.
+                    </div>
+                </div>
+                <div class="about-gallery">
+                    <div class="about-image-large">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="Echipă de consultanți analiza date pe un panou modern">
+                    </div>
+                    <div class="about-image-row">
+                        <div class="about-image-small">
+                            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1000&q=80" alt="Workshop strategic într-o sală luminoasă">
+                        </div>
+                        <div class="about-image-small">
+                            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80" alt="Spațiu de lucru minimalist pentru gândire clară">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="servicii">
+            <div class="section-header">
+                <div>
+                    <div class="section-kicker">
+                        Servicii calibrate pe decizii, nu pe modă
+                    </div>
+                    <h2 class="section-title">
+                        Ce facem atunci când intrăm în compania ta
+                    </h2>
+                </div>
+                <p class="section-intro">
+                    Nu promitem rețete universale. Cartografiem sistemul, identificăm blocajele
+                    și definim împreună un traseu realist, etapizat, cu rezultate verificabile.
+                </p>
+            </div>
+            <div class="services-grid">
+                <article class="service-card">
+                    <div>
+                        <div class="service-tag">
+                            Management strategic
+                        </div>
+                        <h3 class="service-title">
+                            Claritate de direcție pentru board și echipă
+                        </h3>
+                        <p class="service-text">
+                            Construim sau actualizăm arhitectura strategică a companiei, pornind de la poziționare,
+                            segmente de clienți și model de venituri. Translăm această arhitectură în obiective
+                            operaționale clare, ușor de comunicat către echipe diferite.
+                        </p>
+                        <p class="service-text">
+                            În loc să adăugăm planuri paralele, ajutăm la alegerea puținor direcții cu impact,
+                            eliminând inițiativele care consumă energie fără să schimbe rezultatul final.
+                        </p>
+                        <p class="service-text">
+                            La final, boardul are un cadru simplu de decizie, iar managerii știu cum să prioritizeze
+                            orice idee nouă folosind filtre interne, nu doar instinctul sau presiunea imediată.
+                        </p>
+                    </div>
+                    <div class="service-footer">
+                        <span>
+                            Durată tipică: 6–10 săptămâni
+                        </span>
+                        <a href="#contact">
+                            Solicitați detalii
+                        </a>
+                    </div>
+                </article>
+                <article class="service-card">
+                    <div>
+                        <div class="service-tag">
+                            Procese și performanță
+                        </div>
+                        <h3 class="service-title">
+                            Operarea zilnică, reproiectată pentru echilibru
+                        </h3>
+                        <p class="service-text">
+                            Mapăm procesele critice, de la vânzări la livrare și suport, pentru a identifica
+                            blocajele care încetinesc fluxul sau cresc costurile ascunse. Discutăm direct
+                            cu oamenii care trăiesc aceste procese, nu doar cu managerii.
+                        </p>
+                        <p class="service-text">
+                            Propunem scenarii de optimizare ușor de testat în pilot, astfel încât schimbarea
+                            să nu devină un șoc organizațional. Mutăm responsabilități, clarificăm interfețe
+                            și introducem mecanisme de feedback rapid.
+                        </p>
+                        <p class="service-text">
+                            Rezultatul este un sistem operațional în care efortul echipei este vizibil,
+                            măsurat și susținut de instrumente digitale adecvate, nu de foi paralele și improvizații.
+                        </p>
+                    </div>
+                    <div class="service-footer">
+                        <span>
+                            Recomandat pentru echipe de 15+ persoane
+                        </span>
+                        <a href="#contact">
+                            Programează o discuție
+                        </a>
+                    </div>
+                </article>
+                <article class="service-card">
+                    <div>
+                        <div class="service-tag">
+                            Analiză și transformare digitală
+                        </div>
+                        <h3 class="service-title">
+                            Datele devin instrument, nu doar arhivă
+                        </h3>
+                        <p class="service-text">
+                            Evaluăm peisajul digital actual al companiei: aplicații folosite, rapoarte existente,
+                            integrarea între sisteme și calitatea datelor. Identificăm ce trebuie păstrat,
+                            ce poate fi simplificat și ce lipsește cu adevărat.
+                        </p>
+                        <p class="service-text">
+                            Definim dashboard-uri pentru management și pentru echipe, astfel încât fiecare nivel
+                            să vadă doar indicatorii relevanți. Lucrăm cu soluții flexibile, adaptabile,
+                            potrivite pentru bugetul și ritmul de creștere al organizației.
+                        </p>
+                        <p class="service-text">
+                            În timp, compania trece de la decizii bazate pe intuiție la un mod de lucru care
+                            combină experiența managerilor cu evidențe clare, ușor de explicat oricărui stakeholder.
+                        </p>
+                    </div>
+                    <div class="service-footer">
+                        <span>
+                            Integrare cu instrumentele deja folosite
+                        </span>
+                        <a href="#contact">
+                            Cere o evaluare
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section>
+            <div class="section-header">
+                <div>
+                    <div class="section-kicker">
+                        De ce rămân clienții alături de noi
+                    </div>
+                    <h2 class="section-title">
+                        Colaborare ca un parteneriat, nu ca un proiect cu dată de expirare
+                    </h2>
+                </div>
+                <p class="section-intro">
+                    Nu urmărim să fim prezenți la nesfârșit în compania ta. Ne măsurăm succesul prin
+                    capacitatea ta de a continua singur, cu structuri clare și un mod de gândire
+                    ancorat în realitatea businessului.
+                </p>
+            </div>
+            <div class="advantages-layout">
+                <div class="advantages-list">
+                    <div>
+                        <h3 class="adv-item-title">
+                            Traducem complexitatea în mesaje pe care echipa le poate folosi mâine
+                        </h3>
+                        <p class="adv-item-text">
+                            Fiecare concluzie de analiză este convertită în acțiuni concrete, structurate
+                            pe roluri și pe termene. Evităm jargonul inutil și preferăm formulări
+                            pe care managerii le pot explica rapid colegilor lor.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="adv-item-title">
+                            Lucrăm cu scenarii, nu cu promisiuni
+                        </h3>
+                        <p class="adv-item-text">
+                            Nu promitem rezultate garantate, ci modelăm scenarii alternative și
+                            facem explicit ce se întâmplă dacă un proiect întârzie sau dacă o ipoteză
+                            nu se confirmă. Astfel, boardul poate decide în cunoștință de cauză.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="adv-item-title">
+                            Păstrăm un ritm sănătos de implementare
+                        </h3>
+                        <p class="adv-item-text">
+                            Echipa ta are deja un volum mare de activitate. Ajustăm ritmul proiectului
+                            astfel încât schimbarea să fie integrată în fluxul zilnic, nu să devină
+                            o a doua slujbă pentru manageri și specialiști.
+                        </p>
+                    </div>
+                </div>
+                <aside class="adv-panel">
+                    <div>
+                        <strong>
+                            "Ce câștigăm în primele 90 de zile?"
+                        </strong>
+                        <p>
+                            Aceasta este întrebarea pe care o adresăm împreună la începutul fiecărui proiect.
+                            Răspunsul trebuie să includă rezultate vizibile și pentru board, și pentru oamenii
+                            care vor susține sistemul în fiecare zi.
+                        </p>
+                        <p>
+                            De aceea, proiectele VALEUR sunt structurate în valuri scurte, cu închideri clare,
+                            astfel încât să poți opri, ajusta sau accelera fără a pierde valoarea deja creată.
+                        </p>
+                    </div>
+                    <div>
+                        <span class="pill">
+                            Spațiu sigur pentru întrebări dificile
+                        </span>
+                    </div>
+                </aside>
+            </div>
+        </section>
+        <section id="proces">
+            <div class="section-header">
+                <div>
+                    <div class="section-kicker">
+                        Procedură clară, în trei respirații
+                    </div>
+                    <h2 class="section-title">
+                        Cum arată colaborarea cu VALEUR, pas cu pas
+                    </h2>
+                </div>
+                <p class="section-intro">
+                    Fiecare proiect respectă aceleași etape logice, indiferent de complexitate.
+                    Astfel, știi mereu unde ne aflăm, ce livrabile urmează și ce decizii sunt necesare.
+                </p>
+            </div>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="process-number">
+                        01
+                    </div>
+                    <div class="process-label">
+                        Diagnostic și cadru de întrebări
+                    </div>
+                    <p class="process-text">
+                        Începem cu interviuri specifice și cu o analiză concentrată a datelor
+                        disponibile: rapoarte financiare, indicatori operaționali, feedback intern.
+                        Definim împreună întrebările la care proiectul trebuie să răspundă.
+                    </p>
+                    <div class="process-arrow"></div>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">
+                        02
+                    </div>
+                    <div class="process-label">
+                        Atelier de decizie și design de soluție
+                    </div>
+                    <p class="process-text">
+                        Organizăm ateliere cu echipa-cheie, în care simulăm scenarii, calibrăm ipoteze
+                        și alegem direcțiile de acțiune. Nu plecăm până când nu există cel puțin
+                        un plan viabil, acceptat de oamenii care îl vor implementa.
+                    </p>
+                    <div class="process-arrow"></div>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">
+                        03
+                    </div>
+                    <div class="process-label">
+                        Implementare ghidată și măsurare
+                    </div>
+                    <p class="process-text">
+                        Sprijinim echipa în primele luni de implementare, monitorizăm indicatorii
+                        cheie și ajustăm detaliile planului. La final, lăsăm în urmă un sistem
+                        documentat, ușor de folosit și actualizat de către oamenii tăi.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="cta-section-inner">
+                <div class="cta-main">
+                    <div class="cta-kicker">
+                        Frazarea potrivită pentru un formular care contează
+                    </div>
+                    <h2 class="cta-title">
+                        Spune-ne, în câteva rânduri, ce te ține treaz când te gândești la compania ta
+                    </h2>
+                    <p class="cta-text">
+                        Pentru a începe, nu ai nevoie de un plan detaliat. Este suficient să descrii,
+                        în limbajul tău, o situație, o decizie amânată sau o schimbare pe care ți-ai dori-o,
+                        dar nu știi de unde să o apuci. De restul ne ocupăm noi, într-un prim dialog structură.
+                    </p>
+                    <p class="cta-note">
+                        Poți folosi câteva exemple de formulări: "Avem rezultate bune, dar nu știm exact de ce."
+                        "Simțim că ne irosim energia în proiecte paralele." "Avem date, dar nu avem timp să le citim."
+                    </p>
+                </div>
+                <div class="cta-actions">
+                    <p>
+                        Trimite-ne câteva rânduri, iar în următoarele zile revenim cu propunerea unui cadru de discuție.
+                        Fără obligații, fără pitch-uri agresive, doar clarificări și întrebări bune.
+                    </p>
+                    <button class="primary-btn" id="open-contact-cta">
+                        Deschide formularul de contact
+                    </button>
+                    <div class="cta-image">
+                        <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1100&q=80" alt="Birou cald și minimalist, pregătit pentru o discuție de consultanță">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="contact" class="contact-section">
+            <div class="section-header">
+                <div>
+                    <div class="section-kicker">
+                        Date clare, acces ușor
+                    </div>
+                    <h2 class="section-title">
+                        Conectează-te cu VALEUR MANAGEMENT CONSULTING S.R.L.
+                    </h2>
+                </div>
+                <p class="section-intro">
+                    Preferi să ne scrii direct, fără formular
+                    sau vrei să notezi datele în propriul tău sistem?
+                    Le găsești mai jos, într-un format simplu și complet.
+                </p>
+            </div>
+            <div class="contact-layout">
+                <div class="contact-details">
+                    <p>
+                        <span><strong>Adresă de corespondență</strong></span>
+                        <span>VALEUR MANAGEMENT CONSULTING S.R.L.</span>
+                        <span>VALEA ZIDULUI NR 14</span>
+                        <span>107634 VALEA POPII, România</span>
+                    </p>
+                    <p>
+                        <span><strong>Adresă de e-mail</strong></span>
+                        <span><a href="mailto:info@valeurmanagementconsulting.pro">info@valeurmanagementconsulting.pro</a></span>
+                    </p>
+                    <p>
+                        Pentru subiecte tehnice, te rugăm să menționezi în mesaj dacă este vorba despre strategie,
+                        procese, analiză de date sau o combinație între acestea. Astfel, ajungem mai rapid la
+                        colegul potrivit și la o propunere structurată.
+                    </p>
+                    <div class="contact-highlight">
+                        Orice mesaj primește un răspuns inițial în câteva zile lucrătoare, cu pașii clari de mai departe.
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <p>
+                        <strong>
+                            Preferi un formular structurat?
+                        </strong>
+                        <span>
+                            Folosește butonul de mai jos pentru a deschide formularul în fereastră separată.
+                            La final, vei vedea o confirmare clară că mesajul tău a fost trimis.
+                        </span>
+                    </p>
+                    <p>
+                        Formularele noastre colectează doar informațiile esențiale pentru o primă discuție:
+                        cine ești, din ce organizație vii și ce fel de provocare ai în minte.
+                    </p>
+                    <button class="ghost-btn" id="open-contact-bottom">
+                        Deschide formularul structurat
+                    </button>
+                </div>
+            </div>
+        </section>
+        <div class="footer">
+            <div>
+                ©
+                <span>
+                    VALEUR MANAGEMENT CONSULTING S.R.L., VALEA ZIDULUI NR 14, 107634 VALEA POPII
+                </span>
+            </div>
+            <div>
+                <span>
+                    Lucrăm cu respect pentru datele și timpul tău. Fără liste inutile, fără mesaje automate agresive.
+                </span>
+            </div>
+        </div>
+    </main>
+    <div class="modal-backdrop" id="contact-backdrop">
+        <div class="modal" id="contact-modal">
+            <button class="modal-close" id="close-contact-modal" aria-label="Închide formularul">
+                ×
+            </button>
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    Trimite-ne câteva rânduri despre provocarea ta
+                </h3>
+                <p class="modal-subtitle">
+                    Un consultant VALEUR va citi mesajul tău și va reveni cu o propunere de cadru de discuție.
+                    Nu este un mesaj automat, ci un răspuns gândit pentru contextul tău.
+                </p>
+            </div>
+            <form class="modal-form" id="contact-form">
+                <div class="field-group">
+                    <label for="nume" class="field-label">
+                        Nume complet
+                    </label>
+                    <input type="text" id="nume" name="nume" class="field-input" required>
+                    <div class="field-hint">
+                        Poate fi numele tău sau al persoanei responsabile de proiect.
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label for="email" class="field-label">
+                        Adresă de e-mail
+                    </label>
+                    <input type="email" id="email" name="email" class="field-input" required>
+                    <div class="field-hint">
+                        Vom folosi această adresă doar pentru a răspunde la mesajul tău.
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label for="companie" class="field-label">
+                        Organizație / Companie
+                    </label>
+                    <input type="text" id="companie" name="companie" class="field-input">
+                    <div class="field-hint">
+                        Poți menționa și divizia sau echipa implicată, dacă este relevant.
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label for="tip-proiect" class="field-label">
+                        Tipul principal de proiect
+                    </label>
+                    <select id="tip-proiect" name="tip-proiect" class="field-select">
+                        <option value="strategie">
+                            Strategie și poziționare
+                        </option>
+                        <option value="procese">
+                            Procese și performanță
+                        </option>
+                        <option value="date">
+                            Analiză de date și digitalizare
+                        </option>
+                        <option value="mix">
+                            Combinație între cele de mai sus
+                        </option>
+                        <option value="neclar">
+                            Încă nu este clar, avem nevoie de clarificare
+                        </option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="mesaj" class="field-label">
+                        Mesajul tău
+                    </label>
+                    <textarea id="mesaj" name="mesaj" class="field-textarea" required></textarea>
+                    <div class="field-hint">
+                        Poți începe cu: "Ne dorim să înțelegem mai bine..." sau "Ne întrebăm dacă ar trebui să..." etc.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <p>
+                        Prin trimiterea acestui formular confirmi că ai citit informațiile de mai sus
+                        și că ești de acord să fii contactat strict în legătură cu solicitarea ta.
+                    </p>
+                    <button type="submit" class="secondary-btn">
+                        Trimite mesajul
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="modal-backdrop" id="thankyou-backdrop">
+        <div class="modal modal-small" id="thankyou-modal">
+            <h3>
+                Mulțumim, mesajul tău a fost trimis
+            </h3>
+            <p>
+                Am înregistrat detaliile oferite și le-am transmis către echipa noastră de consultanți.
+                În următoarele zile lucrătoare vei primi un răspuns cu pașii recomandați mai departe.
+            </p>
+            <p>
+                Între timp, poți nota orice idee nouă apare; va fi utilă în prima noastră discuție.
+            </p>
+            <button class="secondary-btn" id="close-thankyou-modal">
+                Revin pe site
+            </button>
+        </div>
+    </div>
+    <script>
+        var openButtons = [
+            document.getElementById("open-contact-nav"),
+            document.getElementById("open-contact-hero"),
+            document.getElementById("open-contact-cta"),
+            document.getElementById("open-contact-bottom")
+        ];
+        var contactBackdrop = document.getElementById("contact-backdrop");
+        var contactModal = document.getElementById("contact-modal");
+        var closeContactModal = document.getElementById("close-contact-modal");
+        var thankyouBackdrop = document.getElementById("thankyou-backdrop");
+        var closeThankyouModal = document.getElementById("close-thankyou-modal");
+        var contactForm = document.getElementById("contact-form");
+        openButtons.forEach(function(button) {
+            if (button) {
+                button.addEventListener("click", function() {
+                    contactBackdrop.style.display = "flex";
+                    document.getElementById("nume").focus();
+                });
+            }
+        });
+        function closeContact() {
+            contactBackdrop.style.display = "none";
+        }
+        function closeThankyou() {
+            thankyouBackdrop.style.display = "none";
+        }
+        closeContactModal.addEventListener("click", function() {
+            closeContact();
+        });
+        contactBackdrop.addEventListener("click", function(event) {
+            if (event.target === contactBackdrop) {
+                closeContact();
+            }
+        });
+        thankyouBackdrop.addEventListener("click", function(event) {
+            if (event.target === thankyouBackdrop) {
+                closeThankyou();
+            }
+        });
+        closeThankyouModal.addEventListener("click", function() {
+            closeThankyou();
+        });
+        contactForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+            contactForm.reset();
+            closeContact();
+            thankyouBackdrop.style.display = "flex";
+            document.getElementById("close-thankyou-modal").focus();
+        });
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                if (contactBackdrop.style.display === "flex") {
+                    closeContact();
+                } else if (thankyouBackdrop.style.display === "flex") {
+                    closeThankyou();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
